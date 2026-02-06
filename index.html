@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sito Investimenti — Monitor ETF</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo">SI</span>
+      <div>
+        <p class="eyebrow">Sito Investimenti</p>
+        <h1>Monitoraggio ETF intelligente</h1>
+      </div>
+    </div>
+    <nav class="actions">
+      <button class="ghost" id="login-button">Accedi</button>
+      <button class="primary" id="create-alert-button">Crea alert</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h2>Controlla ETF da PC o telefono e ricevi avvisi nei momenti migliori.</h2>
+        <p>
+          Dashboard unica per ETF che segui o che vuoi monitorare, con storico, segnali di ingresso e note
+          personalizzate. Dati aggiornati da fonti affidabili (es. justETF) con tracciamento giornaliero.
+        </p>
+        <div class="hero-ctas">
+          <button class="primary" id="start-monitoring-button">Inizia il monitoraggio</button>
+          <button class="ghost" id="view-demo-button">Guarda la demo</button>
+        </div>
+        <div class="hero-meta">
+          <div>
+            <strong>+98%</strong>
+            <span>Precisione dati dichiarata</span>
+          </div>
+          <div>
+            <strong>24/7</strong>
+            <span>Aggiornamenti automatici</span>
+          </div>
+          <div>
+            <strong>Multi-canale</strong>
+            <span>Email · WhatsApp · Push</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>ETF sotto osservazione</h3>
+        <div class="cards" id="etf-cards"></div>
+        <div class="inline-actions">
+          <button class="ghost" id="refresh-data-button">Aggiorna dati</button>
+          <button class="primary" id="export-report-button">Esporta report</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h3>Segnali di acquisto</h3>
+        <p>
+          Definisci i tuoi criteri (sconto sul NAV, trend, volatilità) e ricevi alert automatici quando si
+          presentano opportunità.
+        </p>
+        <ul>
+          <li>Filtri personalizzati per ETF e settori.</li>
+          <li>Notifiche smart con motivazione.</li>
+          <li>Storico dei segnali per confrontare le performance.</li>
+        </ul>
+      </article>
+      <article class="panel">
+        <h3>Storico &amp; tracciamento</h3>
+        <p>
+          Visualizza l’andamento quotidiano e confronta ETF concorrenti. I dati vengono salvati per creare
+          uno storico consultabile e scaricabile.
+        </p>
+        <div class="stat-grid">
+          <div>
+            <strong>7 anni</strong>
+            <span>Storico disponibile</span>
+          </div>
+          <div>
+            <strong>+12</strong>
+            <span>Indicatori monitorati</span>
+          </div>
+          <div>
+            <strong>CSV / PDF</strong>
+            <span>Esportazione report</span>
+          </div>
+        </div>
+      </article>
+      <article class="panel">
+        <h3>Machine Learning</h3>
+        <p>
+          Modello predittivo opzionale per scenari di investimento. Calcola probabilità di trend e suggerisce
+          strategie di ingresso/uscita con spiegazione dei driver.
+        </p>
+        <div class="chip-group">
+          <span>Previsioni 3-12 mesi</span>
+          <span>Stress test</span>
+          <span>Backtesting</span>
+          <span>Portafogli simulati</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel wide" id="alert-settings">
+      <div>
+        <h3>Impostazioni alert multi-canale</h3>
+        <p>
+          Gestisci notifiche per email, WhatsApp o app mobile. Definisci finestre di prezzo, orari e priorità.
+        </p>
+      </div>
+      <form class="alert-form" id="alert-form">
+        <label>
+          ETF preferito
+          <input type="text" id="alert-etf" placeholder="es. iShares Core MSCI World" required />
+        </label>
+        <label>
+          Soglia di acquisto
+          <input type="number" id="alert-threshold" placeholder="Prezzo target" required />
+        </label>
+        <label>
+          Canale
+          <select id="alert-channel">
+            <option value="email">Email</option>
+            <option value="whatsapp">WhatsApp</option>
+            <option value="push">Push App</option>
+          </select>
+        </label>
+        <button class="primary" type="submit">Salva alert</button>
+      </form>
+    </section>
+
+    <section class="panel wide">
+      <div>
+        <h3>Alert attivi</h3>
+        <p>
+          Gestisci gli avvisi creati e invia notifiche di test per verificare i canali attivi.
+        </p>
+      </div>
+      <div class="alert-list" id="alert-list"></div>
+    </section>
+
+    <section class="panel wide">
+      <div>
+        <h3>Previsioni ML &amp; strategie</h3>
+        <p>
+          Il modello stima la direzione a breve termine usando trend, volatilità e momentum dello storico.
+          Usa i parametri sotto per simulare scenari e ricevere una strategia di ingresso.
+        </p>
+      </div>
+      <form class="alert-form" id="ml-form">
+        <label>
+          ETF da analizzare
+          <select id="ml-etf"></select>
+        </label>
+        <label>
+          Orizzonte (mesi)
+          <input type="number" id="ml-horizon" value="6" min="1" max="12" />
+        </label>
+        <label>
+          Propensione al rischio
+          <select id="ml-risk">
+            <option value="low">Bassa</option>
+            <option value="medium" selected>Media</option>
+            <option value="high">Alta</option>
+          </select>
+        </label>
+        <button class="primary" type="submit">Calcola previsione</button>
+      </form>
+    </section>
+
+    <section class="panel wide">
+      <div>
+        <h3>Output del modello</h3>
+        <p>
+          Score sintetico, suggerimenti di ingresso e spiegazione dei driver principali.
+        </p>
+      </div>
+      <div class="ml-output" id="ml-output"></div>
+    </section>
+
+    <section class="panel wide">
+      <h3>Dati aggiornati &amp; fonti</h3>
+      <div class="sources">
+        <div>
+          <h4>Fonti affidabili</h4>
+          <p>
+            Integrazione con provider come justETF, borse europee e feed ufficiali per NAV e indicatori.
+          </p>
+        </div>
+        <div>
+          <h4>Qualità dati</h4>
+          <p>Controlli di coerenza, versionamento e snapshot per ricostruire lo storico.</p>
+        </div>
+        <div>
+          <h4>Privacy</h4>
+          <p>Preferenze e notifiche gestite in modo sicuro, con log e revoca immediata.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2024 Sito Investimenti — Monitor ETF</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
